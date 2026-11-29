@@ -1,0 +1,320 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') ||
+          (request.auth.token.email == 'princytiktok9@gmail.com' &&
+           request.auth.token.email_verified == true)
+        );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidHttpsUrl(url) {
+      return url is string && url.size() >= 8 && url.size() <= 1000 && url.matches('^https://.*');
+    }
+
+    function isValidIsoDate(val) {
+      return val is string && val.size() >= 10 && val.size() <= 40;
+    }
+
+    function isValidUserPublic(data) {
+      return data.keys().hasOnly([
+          'uid', 'name', 'age', 'city', 'originCity', 'countryCode',
+          'bio', 'avatarUrl', 'coverUrl', 'vipStatus', 'languages',
+          'relationshipGoals', 'role', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.uid, 1, 128) &&
+        isValidString(data.name, 1, 100) &&
+        isValidString(data.countryCode, 2, 3) &&
+        isValidIsoDate(data.updatedAt) &&
+        (!('createdAt' in data) || isValidIsoDate(data.createdAt)) &&
+        (!('age' in data) || (data.age is number && data.age >= 18 && data.age <= 110)) &&
+        (!('city' in data) || isValidString(data.city, 0, 120)) &&
+        (!('originCity' in data) || isValidString(data.originCity, 0, 120)) &&
+        (!('bio' in data) || isValidString(data.bio, 0, 1000)) &&
+        (!('avatarUrl' in data) || data.avatarUrl == '' || isValidHttpsUrl(data.avatarUrl)) &&
+        (!('coverUrl' in data) || data.coverUrl == '' || isValidHttpsUrl(data.coverUrl)) &&
+        (!('vipStatus' in data) || data.vipStatus in ['trial', 'vip']) &&
+        (!('languages' in data) || (data.languages is list && data.languages.size() <= 15)) &&
+        (!('relationshipGoals' in data) || (data.relationshipGoals is list && data.relationshipGoals.size() <= 10)) &&
+        (!('role' in data) || data.role in ['user', 'admin']);
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasOnly([
+          'uid', 'email', 'privacy', 'vip', 'likedProfileIds', 'passedProfileIds', 'updatedAt'
+        ]) &&
+        isValidString(data.uid, 1, 128) &&
+        isValidString(data.email, 3, 254) &&
+        isValidIsoDate(data.updatedAt) &&
+        (!('privacy' in data) || data.privacy is map) &&
+        (!('vip' in data) || data.vip is map) &&
+        (!('likedProfileIds' in data) || (data.likedProfileIds is list && data.likedProfileIds.size() <= 500)) &&
+        (!('passedProfileIds' in data) || (data.passedProfileIds is list && data.passedProfileIds.size() <= 500));
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasOnly([
+          'title', 'body', 'type', 'read', 'senderId', 'senderName',
+          'senderCity', 'senderAvatar', 'countryCode', 'conversationId',
+          'actionStatus', 'createdAt'
+        ]) &&
+        isValidString(data.title, 1, 160) &&
+        isValidString(data.body, 1, 500) &&
+        data.type in ['match', 'message', 'connection_request', 'broadcast', 'vip', 'system'] &&
+        data.read is bool &&
+        isValidIsoDate(data.createdAt) &&
+        (!('senderId' in data) || isValidString(data.senderId, 1, 128)) &&
+        (!('senderName' in data) || isValidString(data.senderName, 0, 120)) &&
+        (!('senderCity' in data) || isValidString(data.senderCity, 0, 120)) &&
+        (!('senderAvatar' in data) || data.senderAvatar == '' || isValidHttpsUrl(data.senderAvatar)) &&
+        (!('countryCode' in data) || isValidString(data.countryCode, 2, 3)) &&
+        (!('conversationId' in data) || isValidString(data.conversationId, 0, 128)) &&
+        (!('actionStatus' in data) || data.actionStatus in ['pending', 'accepted', 'declined']);
+    }
+
+    function isValidFeedPost(data) {
+      return data.keys().hasOnly([
+          'authorId', 'authorName', 'authorCity', 'countryCode', 'countryFlag',
+          'authorAvatar', 'content', 'imageUrl', 'hashtags', 'audience',
+          'likesCount', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.authorId, 1, 128) &&
+        isValidString(data.authorName, 1, 100) &&
+        isValidString(data.countryCode, 2, 3) &&
+        isValidString(data.content, 1, 2000) &&
+        data.audience in ['public', 'matches'] &&
+        data.likesCount is number && data.likesCount >= 0 && data.likesCount <= 1000000 &&
+        isValidIsoDate(data.createdAt) &&
+        (!('updatedAt' in data) || isValidIsoDate(data.updatedAt)) &&
+        (!('authorCity' in data) || isValidString(data.authorCity, 0, 120)) &&
+        (!('countryFlag' in data) || isValidString(data.countryFlag, 1, 16)) &&
+        (!('authorAvatar' in data) || data.authorAvatar == '' || isValidHttpsUrl(data.authorAvatar)) &&
+        (!('imageUrl' in data) || data.imageUrl == '' || isValidHttpsUrl(data.imageUrl)) &&
+        (!('hashtags' in data) || (data.hashtags is list && data.hashtags.size() <= 20));
+    }
+
+    function isValidPostComment(data) {
+      return data.keys().hasOnly([
+          'authorId', 'authorName', 'authorCity', 'authorAvatar', 'text', 'createdAt'
+        ]) &&
+        isValidString(data.authorId, 1, 128) &&
+        isValidString(data.authorName, 1, 100) &&
+        isValidString(data.text, 1, 1000) &&
+        isValidIsoDate(data.createdAt) &&
+        (!('authorCity' in data) || isValidString(data.authorCity, 0, 120)) &&
+        (!('authorAvatar' in data) || data.authorAvatar == '' || isValidHttpsUrl(data.authorAvatar));
+    }
+
+    function isValidMeetupSpot(data) {
+      return data.keys().hasOnly([
+          'ownerId', 'title', 'address', 'mapsUri', 'placeId',
+          'lat', 'lng', 'city', 'countryCode', 'note', 'createdAt'
+        ]) &&
+        isValidString(data.ownerId, 1, 128) &&
+        isValidString(data.title, 1, 180) &&
+        isValidHttpsUrl(data.mapsUri) &&
+        isValidString(data.countryCode, 2, 3) &&
+        isValidIsoDate(data.createdAt) &&
+        (!('address' in data) || isValidString(data.address, 0, 300)) &&
+        (!('placeId' in data) || isValidString(data.placeId, 0, 200)) &&
+        (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90)) &&
+        (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180)) &&
+        (!('city' in data) || isValidString(data.city, 0, 120)) &&
+        (!('note' in data) || isValidString(data.note, 0, 500));
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasOnly([
+          'reporterId', 'reportedBy', 'targetId', 'targetName', 'targetAvatar',
+          'category', 'reason', 'details', 'status', 'createdAt'
+        ]) &&
+        isValidString(data.reporterId, 1, 128) &&
+        isValidString(data.targetId, 1, 128) &&
+        isValidString(data.targetName, 1, 120) &&
+        data.category in ['Photos', 'Spam'] &&
+        isValidString(data.reason, 1, 300) &&
+        data.status in ['pending', 'warned', 'banned', 'dismissed'] &&
+        isValidIsoDate(data.createdAt) &&
+        (!('reportedBy' in data) || isValidString(data.reportedBy, 0, 120)) &&
+        (!('targetAvatar' in data) || data.targetAvatar == '' || isValidHttpsUrl(data.targetAvatar)) &&
+        (!('details' in data) || isValidString(data.details, 0, 1000));
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isOwner(userId) &&
+        isValidUserPublic(request.resource.data) &&
+        request.resource.data.uid == userId &&
+        (!('role' in request.resource.data) || request.resource.data.role == 'user' || isAdmin());
+
+      allow update: if (isOwner(userId) || isAdmin()) &&
+        isValidUserPublic(request.resource.data) &&
+        request.resource.data.uid == resource.data.uid &&
+        (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt) &&
+        (isAdmin() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role'])) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'age', 'city', 'originCity', 'countryCode', 'bio',
+          'avatarUrl', 'coverUrl', 'vipStatus', 'languages', 'relationshipGoals',
+          'role', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin();
+
+      match /private/{docId} {
+        allow read: if isOwner(userId) || isAdmin();
+
+        allow create: if isOwner(userId) &&
+          isValidUserPrivate(request.resource.data) &&
+          request.resource.data.uid == userId;
+
+        allow update: if (isOwner(userId) || isAdmin()) &&
+          isValidUserPrivate(request.resource.data) &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'email', 'privacy', 'vip', 'likedProfileIds', 'passedProfileIds', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+
+      match /notifications/{notificationId} {
+        allow read: if isOwner(userId) || isAdmin();
+
+        allow create: if isAuthenticated() &&
+          isValidId(notificationId) &&
+          isValidNotification(request.resource.data) &&
+          (isOwner(userId) || ('senderId' in request.resource.data && request.resource.data.senderId == request.auth.uid));
+
+        allow update: if (isOwner(userId) || isAdmin()) &&
+          isValidId(notificationId) &&
+          isValidNotification(request.resource.data) &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.type == resource.data.type &&
+          (!('senderId' in resource.data) || request.resource.data.senderId == resource.data.senderId) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'actionStatus']);
+
+        allow delete: if (isOwner(userId) || isAdmin()) && isValidId(notificationId);
+      }
+    }
+
+    match /posts/{postId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated() &&
+        isValidFeedPost(request.resource.data) &&
+        request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.likesCount == 0;
+
+      allow update: if isAuthenticated() &&
+        isValidFeedPost(request.resource.data) &&
+        request.resource.data.authorId == resource.data.authorId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (
+            (isOwner(resource.data.authorId) || isAdmin()) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'authorName', 'authorCity', 'authorAvatar', 'content', 'imageUrl',
+              'hashtags', 'audience', 'likesCount', 'updatedAt'
+            ])
+          ) ||
+          (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            (request.resource.data.likesCount == resource.data.likesCount + 1 ||
+             request.resource.data.likesCount == resource.data.likesCount - 1)
+          )
+        );
+
+      allow delete: if isOwner(resource.data.authorId) || isAdmin();
+
+      match /comments/{commentId} {
+        allow read: if isAuthenticated();
+
+        allow create: if isAuthenticated() &&
+          isValidPostComment(request.resource.data) &&
+          request.resource.data.authorId == request.auth.uid;
+
+        allow update: if (isOwner(resource.data.authorId) || isAdmin()) &&
+          isValidPostComment(request.resource.data) &&
+          request.resource.data.authorId == resource.data.authorId &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text']);
+
+        allow delete: if isOwner(resource.data.authorId) || isAdmin();
+      }
+    }
+
+    match /meetupSpots/{spotId} {
+      allow read: if isOwner(resource.data.ownerId) || isAdmin();
+
+      allow create: if isAuthenticated() &&
+        isValidMeetupSpot(request.resource.data) &&
+        request.resource.data.ownerId == request.auth.uid;
+
+      allow update: if (isOwner(resource.data.ownerId) || isAdmin()) &&
+        isValidMeetupSpot(request.resource.data) &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'title', 'address', 'mapsUri', 'placeId', 'lat', 'lng', 'city', 'countryCode', 'note'
+        ]);
+
+      allow delete: if isOwner(resource.data.ownerId) || isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow read: if isOwner(resource.data.reporterId) || isAdmin();
+
+      allow create: if isAuthenticated() &&
+        isValidReport(request.resource.data) &&
+        request.resource.data.reporterId == request.auth.uid &&
+        request.resource.data.status == 'pending';
+
+      allow update: if isAdmin() &&
+        isValidReport(request.resource.data) &&
+        request.resource.data.reporterId == resource.data.reporterId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'details']);
+
+      allow delete: if isAdmin();
+    }
+
+    match /test/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

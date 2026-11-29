@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public LOVEORA member profile visible to authenticated members.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the member" },
+        "name": { "type": "string", "description": "Display name" },
+        "age": { "type": "number", "description": "Age (18-110)" },
+        "city": { "type": "string", "description": "Current city" },
+        "originCity": { "type": "string", "description": "Origin city" },
+        "countryCode": { "type": "string", "description": "ISO-2 country code" },
+        "bio": { "type": "string", "description": "Short biography" },
+        "avatarUrl": { "type": "string", "description": "HTTPS avatar URL" },
+        "coverUrl": { "type": "string", "description": "HTTPS cover image URL" },
+        "vipStatus": { "type": "string", "enum": ["trial", "vip"] },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "relationshipGoals": { "type": "array", "items": { "type": "string" } },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "countryCode", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and preference settings strictly accessible to the owner or admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "privacy": { "type": "object" },
+        "vip": { "type": "object" },
+        "likedProfileIds": { "type": "array", "items": { "type": "string" } },
+        "passedProfileIds": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "FeedPost": {
+      "title": "FeedPost",
+      "description": "Community post shared by an authenticated member.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorCity": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "countryFlag": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "audience": { "type": "string", "enum": ["public", "matches"] },
+        "likesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "countryCode", "content", "audience", "likesCount", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment under a community post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorCity": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "MeetupSpot": {
+      "title": "MeetupSpot",
+      "description": "Google Maps or Maps Grounding rendezvous spot saved by a member.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "address": { "type": "string" },
+        "mapsUri": { "type": "string" },
+        "placeId": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mapsUri", "countryCode", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Moderation report filed by an authenticated member.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedBy": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetAvatar": { "type": "string" },
+        "category": { "type": "string", "enum": ["Photos", "Spam"] },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "warned", "banned", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetId", "targetName", "category", "reason", "status", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Real-time user notification for incoming messages, connection requests, matches, and system alerts.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 500 },
+        "type": { "type": "string", "enum": ["match", "message", "connection_request", "broadcast", "vip", "system"] },
+        "read": { "type": "boolean" },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "senderCity": { "type": "string", "maxLength": 120 },
+        "senderAvatar": { "type": "string", "maxLength": 1000 },
+        "countryCode": { "type": "string", "maxLength": 3 },
+        "conversationId": { "type": "string", "maxLength": 128 },
+        "actionStatus": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public LOVEORA member profile (no PII)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII, privacy settings, VIP state, and match queues (owner or admin only)."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User alerts for new messages, connection requests, and matches."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/FeedPost" },
+      "description": "Authenticated community posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on community posts."
+    },
+    "/meetupSpots/{spotId}": {
+      "schema": { "$ref": "#/entities/MeetupSpot" },
+      "description": "User-saved Google Maps / Maps Grounding rendezvous places."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "User-submitted moderation reports readable/resolvable by admins."
+    }
+  }
+}

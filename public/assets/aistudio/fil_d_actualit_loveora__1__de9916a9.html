@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>
+  @layer base {
+    html, body { margin: 0; padding: 0; }
+    body { overscroll-behavior: none; }
+    main > :first-child { margin-top: 0 !important; }
+    main > :last-child { margin-bottom: 0 !important; }
+  }
+  ::-webkit-scrollbar { display: none; }
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-secondary-fixed": "#23005c",
+          "inverse-on-surface": "#2d3133",
+          "surface-container-lowest": "#0b0f10",
+          "tertiary-fixed": "#ffd9e4",
+          "on-tertiary-fixed": "#3e0022",
+          "surface-tint": "#bec6e0",
+          "error-container": "#93000a",
+          "on-background": "#e0e3e5",
+          "error": "#ffb4ab",
+          "secondary-fixed-dim": "#d0bcff",
+          "on-tertiary": "#640039",
+          "on-tertiary-container": "#e24091",
+          "outline": "#909097",
+          "on-tertiary-fixed-variant": "#8c0053",
+          "surface-container-highest": "#323537",
+          "on-surface": "#e0e3e5",
+          "inverse-surface": "#e0e3e5",
+          "on-secondary-fixed-variant": "#5516be",
+          "on-surface-variant": "#c6c6cd",
+          "primary-container": "#0f172a",
+          "on-primary": "#283044",
+          "on-error": "#690005",
+          "background": "#101415",
+          "surface-container": "#1d2022",
+          "tertiary-fixed-dim": "#ffb0cd",
+          "inverse-primary": "#565e74",
+          "tertiary-container": "#36001d",
+          "surface": "#101415",
+          "surface-bright": "#363a3b",
+          "on-primary-fixed-variant": "#3f465c",
+          "secondary": "#d0bcff",
+          "on-secondary": "#3c0091",
+          "surface-container-low": "#191c1e",
+          "on-secondary-container": "#c4abff",
+          "on-error-container": "#ffdad6",
+          "primary-fixed": "#dae2fd",
+          "on-primary-container": "#798098",
+          "tertiary": "#ffb0cd",
+          "primary-fixed-dim": "#bec6e0",
+          "surface-dim": "#101415",
+          "primary": "#bec6e0",
+          "on-primary-fixed": "#131b2e",
+          "surface-variant": "#323537",
+          "surface-container-high": "#272a2c",
+          "secondary-fixed": "#e9ddff",
+          "secondary-container": "#571bc1",
+          "outline-variant": "#45464d"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "margin": "1rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "space-sm": "0.5rem"
+        },
+        "fontFamily": {
+          "label-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "display-lg": ["Plus Jakarta Sans"],
+          "headline-md": ["Plus Jakarta Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "body-sm": ["Inter"],
+          "display-lg-mobile": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"]
+        },
+        "fontSize": {
+          "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+          "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+          "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+          "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+          "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+        }
+      }
+    }
+  }
+</script><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface">
+<!-- Desktop Sidebar -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex-col py-space-lg px-space-md">
+<div class="flex items-center gap-space-sm px-space-md mb-space-xl">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">favorite</span>
+</div>
+<span class="font-headline-md text-on-surface tracking-wider">LOVEORA</span>
+</div>
+<nav class="flex-1 space-y-space-xs" data-active-classes="bg-secondary-container text-on-secondary-container font-semibold rounded-lg">
+<a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-md transition-colors bg-secondary-container text-on-secondary-container font-semibold rounded-lg" data-path="feed" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+<span>Fil d'actualité</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="discover" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>Découvrir</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="messaging" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Messagerie</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-space-md rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="profile" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Mon Profil</span>
+</a>
+</nav>
+<!-- Premium Status Card -->
+<div class="mt-auto p-space-md rounded-lg bg-surface-container-high flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="text-label-lg text-tertiary">Statut Premium</span>
+<span class="text-body-sm bg-tertiary-container text-on-tertiary-container px-space-xs py-0.5 rounded-full">3,50 €</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Essai gratuit actif (3 jours restants)</p>
+<button class="w-full mt-space-xs py-space-sm bg-secondary text-on-secondary rounded-lg text-label-lg font-headline-sm hover:opacity-90 transition-opacity">Passer VIP</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="md:pl-72 pb-20 md:pb-0">
+<!-- Top Navigation Header -->
+<header class="fixed top-0 left-0 md:left-72 right-0 h-20 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-gutter">
+<div class="flex items-center gap-space-md flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container text-on-surface pl-12 pr-space-md py-space-sm rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="Rechercher des profils, centres d'intérêt..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<!-- Country Selector -->
+<div class="hidden sm:flex items-center gap-space-xs bg-surface-container px-space-md py-space-sm rounded-full">
+<span class="material-symbols-outlined text-primary text-sm">public</span>
+<select class="bg-transparent text-on-surface text-label-lg focus:outline-none cursor-pointer">
+<option class="bg-surface" value="FR">France</option>
+<option class="bg-surface" value="CM">Cameroun</option>
+<option class="bg-surface" value="CI">Côte d'Ivoire</option>
+<option class="bg-surface" value="SN">Sénégal</option>
+</select>
+</div>
+<!-- Notifications -->
+<button aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-tertiary"></span>
+</button>
+<!-- Profile Avatar -->
+<a aria-label="Profil" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary hover:opacity-90 transition-opacity" data-path="profile" href="#">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</a>
+</div>
+</header>
+<!-- Main Dynamic Content Slot -->
+<main class="pt-20 w-full min-h-screen">
+<div class="flex flex-col w-full">
+<!-- Main Grid Container -->
+<div class="max-w-7xl mx-auto w-full px-space-gutter py-space-lg grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Central Feed Column -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Stories Bar -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm overflow-x-auto flex items-center gap-space-md">
+<!-- Add Story Button -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="relative w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center border-2 border-secondary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-secondary text-[24px]">add</span>
+<div class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px] font-bold">+</div>
+</div>
+<span class="text-label-md text-on-surface">Ma Story</span>
+</div>
+<!-- Story Item 1 -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-tertiary to-secondary group-hover:scale-105 transition-transform">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden p-0.5">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="A portrait of a smiling young woman in Paris with the Eiffel Tower softly blurred in the background, warm sunset lighting, high-end dating app aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAPsWUAVbDZynZll4HQXDDfJR4G54q3LeF6JLhRhLNl-ygboukUk4Ns3deERG0eWSYBQe6OX9ApfKPE6QZx__gjC5B8X_6il1imbn-RP1RYbzSnpNd2VmoU9qPjMLcyCWDSb1LFMfhRefOg9EgA0DD6Lx-adD7IgG65eiMPHDf0e1LMhOvHLqEK37u-LnQ14aCBaXqWYGlvwJQLAXMGKjnSYHNSy1ZjlCYuxQXfcv0')"></div>
+</div>
+</div>
+<span class="text-label-md text-on-surface-variant truncate w-16 text-center">Chloé, 24</span>
+</div>
+<!-- Story Item 2 -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-tertiary to-secondary group-hover:scale-105 transition-transform">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden p-0.5">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="A handsome young man in Abidjan wearing stylish modern streetwear, vibrant street art background, cinematic golden hour lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDmWbXvAHsNv7zk_mwlSRlwIE_olBT8mvwlJXH7Hx2eZhsXPoTzFFQXkiWk7g0oYQHl8rKuslcznTjc3_f-nIwtPlrkQIOsKrv6HAX04kXlogwsdXGdMT8pAmnolp1WHNtcSCZ8FqJASrPZGrz57UI-6aieqp_vBEvl_FlLBmwP7D4mSjS8FEQVGhF6ucosYXiMrjODFTWDl-kHKmAB2pZdOuTY5L5TP3k9BnowF81y')"></div>
+</div>
+</div>
+<span class="text-label-md text-on-surface-variant truncate w-16 text-center">Kouassi</span>
+</div>
+<!-- Story Item 3 -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-tertiary to-secondary group-hover:scale-105 transition-transform">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden p-0.5">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="A vibrant portrait of a stylish woman in Dakar wearing elegant traditional Senegalese attire with modern twist, smiling brightly." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA03hfnSKrOtaTm-iouBoTnOD0hEAHL3RFtRTQStrWfMnsNl0ithIhLJt6yEc0A4RyYVXIHn9cu6tR02_5kBenRYZKcXbE38qG5O6s6aWNxCYnB4bk1DmVbmHX-hy4pop98lhaOJckLV-JgT9XloE85BFFZtDA9eUjyZXx98ULazzSR9wRTzDmDeoCTeBYGTcyuCvNiwEB3nb2aW41C1IgQVCrg3QC7UluHI_7ZoPlo')"></div>
+</div>
+</div>
+<span class="text-label-md text-on-surface-variant truncate w-16 text-center">Aissatou</span>
+</div>
+<!-- Story Item 4 -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-tertiary to-secondary group-hover:scale-105 transition-transform">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden p-0.5">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="A cozy winter portrait of a man in Montreal with falling snow in the background, warm cafe interior lighting, friendly smile." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYmopAsmRW9slB6r384B0rtfrVuSYK3ey9CuuDArQVuDiGqmNt2Yxr7NU-tdm9PJyNTdQSaqzzK2_2aF4J_or5RIYuAhbswGNklTipKQz9P5h87ORwx4g9NyiK-6WPbtFvPCWx_rOAGJXRSUFW3rjGhlicQNajsLu-qDA10PBz3f5ZcQgCx0KC0Q2Zi7GrdvUH5oN0TVUuzwOK7H3OxhhIdfCHiXw8RHVT7_tiV_mD')"></div>
+</div>
+</div>
+<span class="text-label-md text-on-surface-variant truncate w-16 text-center">Marc, 28</span>
+</div>
+<!-- Story Item 5 -->
+<div class="flex flex-col items-center gap-space-xs shrink-0 cursor-pointer group">
+<div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-tertiary to-secondary group-hover:scale-105 transition-transform">
+<div class="w-full h-full rounded-full bg-surface overflow-hidden p-0.5">
+<div class="w-full h-full bg-cover bg-center rounded-full" data-alt="An energetic profile of a woman smiling in Paris, dramatic evening lighting near the Seine." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB-WCyRw6XEJJ65s5pMj9bx8qpE-tvJpy92dKsD2MVhV8-lIOX7aJRcxv38mj5FnNbNVzQWGJ6wwbTivMWyBvP3AbF4tQOqEr5Z7P-1dHaxGYD3atICUym1jK3ozDqHyxkU__J27PS2T3n6VgcFEVbGx6AyXsQbUjQT-XhrTuewcw-mdqimMpHvETymg65eGAybCa8gpEm8L8fn7yXkGMbq7dY8d0dHI-8zu48nT8Mh')"></div>
+</div>
+</div>
+<span class="text-label-md text-on-surface-variant truncate w-16 text-center">Inès</span>
+</div>
+</div>
+<!-- Quick Post Box -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+<input class="w-full bg-surface-container text-on-surface px-space-md py-space-md rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="Qu'avez-vous à partager aujourd'hui ?" type="text"/>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t border-surface-container-high">
+<div class="flex items-center gap-space-sm">
+<button aria-label="Ajouter une photo" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-secondary text-[20px]">image</span>
+<span class="text-label-md hidden sm:inline">Photo</span>
+</button>
+<button aria-label="Ajouter une vidéo" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-tertiary text-[20px]">videocam</span>
+<span class="text-label-md hidden sm:inline">Vidéo</span>
+</button>
+<button aria-label="Ajouter un emoji" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-yellow-400 text-[20px]">sentiment_satisfied</span>
+<span class="text-label-md hidden sm:inline">Emoji</span>
+</button>
+<button aria-label="Ajouter des hashtags" class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px]">tag</span>
+<span class="text-label-md hidden sm:inline">Hashtags</span>
+</button>
+</div>
+<div class="flex items-center gap-space-md">
+<select class="bg-surface-container text-on-surface text-label-md px-space-sm py-space-xs rounded-full focus:outline-none cursor-pointer">
+<option value="public">🌍 Public</option>
+<option value="matches">❤️ Matchs uniquement</option>
+</select>
+<button class="px-space-md py-space-xs bg-secondary text-on-secondary rounded-full text-label-lg font-headline-sm hover:opacity-90 transition-opacity">
+              Publier
+            </button>
+</div>
+</div>
+</div>
+<!-- Posts Feed List -->
+<div class="flex flex-col gap-space-lg">
+<!-- Post 1 (Paris) -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Post Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Portrait of a charming French woman with auburn hair in Paris, warm natural lighting, smiling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDTU9YOyyaQ_kPZv22_KmA-xWR5ElZ3Fr5iEqu4RUxRGzPG1lgVbEpC71eLu8fCLA36_L9w4MRnXrOILpcB4X1R51JRyyLiF2jcBMtKh7Ad-XQaSHzfmSiZxVHTn-eNUu-l5JPNurNqmYOAUaIcriHlgraG_YZLt183Er7_L0QBrrOkDcfWEzBqr3TBvNV35gvRUD3Y11DrSsDY9DHG3i4eNdiENmm6134DJFPbvYMj')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface">Camille Laurent</span>
+<span class="bg-surface-container px-space-xs py-0.5 rounded text-label-sm text-primary">🇫🇷 Paris</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">Il y a 20 minutes</span>
+</div>
+</div>
+<button aria-label="Plus d'options" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Post Content -->
+<div class="flex flex-col gap-space-sm">
+<p class="text-body-lg text-on-surface">
+              Quelqu'un pour un café littéraire ce weekend à Saint-Germain-des-Prés ? J'adore découvrir de nouvelles adresses cachées et parler art &amp; voyage. ✨☕ #Paris #Art #Rencontre
+            </p>
+<div class="flex items-center gap-space-xs">
+<button class="text-label-md text-tertiary hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">translate</span> Traduire en un clic
+              </button>
+</div>
+</div>
+<!-- Post Media -->
+<div class="w-full h-80 bg-cover bg-center rounded-lg" data-alt="A cozy Parisian cafe terrace with warm lighting, books on a wooden table, and a cup of coffee with latte art." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqxbUzzNyAelOkRnlpO7sBfKqVggofyqcu_0RFC_NghVb8F87DoNb3iK6KbzvwcWoz13I5a4WoI1LcVmhgzPwgDdPPDDvAojNkq9vP_1L_zho5R3FLf4ii6kb2NeImecNvD2jMrJEQ_iKBpiawBONBwcyyq1lmu25rX5S5syPvgyvD4xdWtymWNs1ENhhU79EYRdY7eX6mnA0fzSzMb-7ht-8Ed4C3I6DvaPQkIWET')"></div>
+<!-- Post Interactions -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<button aria-label="J'aime" class="flex items-center gap-space-xs text-on-surface-variant hover:text-tertiary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">142</span>
+</button>
+<button aria-label="Commentaires" class="flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">28</span>
+</button>
+</div>
+<button aria-label="Partager" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Post 2 (Abidjan) -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Handsome smiling man in Abidjan with modern tropical background, vibrant lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB7LwAGANEcRMXF2k4t2y_cGQVHbVZ5eM63exBMjxLy93YHGnC1RVdVvxJGQ6Iemygq86HQ9u8oNzvYGAIYR_tJsWC4Ve6MBlV_D_k2vIsL1_YYzRM4Yhuh85U0uZ8kQmp1pdcOIaswbUAmEZVJmc6NoniPLPLCqtsMZf1OOUdRY9vDNKIYQ8AnX7_xSuOIPkx0w13VM80EH4dGm1IRoDOGobPnZdFtqAkg3nPN_FCt')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface">Stéphane Kouassi</span>
+<span class="bg-surface-container px-space-xs py-0.5 rounded text-label-sm text-primary">🇨🇮 Abidjan</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">Il y a 1 heure</span>
+</div>
+</div>
+<button aria-label="Plus d'options" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<p class="text-body-lg text-on-surface">
+              Le coucher de soleil sur la lagune ce soir est tout simplement magique. Qui est partant pour un dîner face à l'eau ce weekend ? 🌅🍽️ #Abidjan #CoteDIvoire #Sunset
+            </p>
+</div>
+<div class="w-full h-80 bg-cover bg-center rounded-lg" data-alt="Stunning golden sunset over the lagoon in Abidjan with silhouettes of modern architecture and palm trees." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhvQL0mjHm_ECFTn2eh-B0YY7DXvOdlp8fgwpoBdIH7x--KfTB8XjrNdoeC1CnutvzXDHkFgg5vUXVRAgk13umDl1JcqxLpPF17WGPe_ByPCux8C8KRfbfLUvT1hfdUAakp4Av7i6pQ6bXs2rBetf3qmBtkzhBrV_zVIvrTChMCiCx4kMzizUPBm4TqHZGUUmVrZ-9Gn9j7jt_shknOmQQBQMaawLjo0Uw09UFvqzb')"></div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<button aria-label="J'aime" class="flex items-center gap-space-xs text-on-surface-variant hover:text-tertiary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-tertiary">favorite</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">215</span>
+</button>
+<button aria-label="Commentaires" class="flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">45</span>
+</button>
+</div>
+<button aria-label="Partager" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Post 3 (Dakar) -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Portrait of an elegant young woman in Dakar wearing vibrant colored headwrap, beaming smile." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCo7CT5el0CNj2TBKQOM37biKCRX9WKQ2GglOEUB06Hbyw0m5nPerTyk_0FHtXk9kL0WOL4_37fHcAlcHVewH2CizC3EeYd4GnRYqJXj57etURT-EeAu_PF3akkNtOJlFmlk5Pr-Gu40tvDVeJeiCG3L3CHE_fV-NqSaAZv3I4kfpFZRnu4ylcbVhs6MHERqw6Cl-Y01AiDV9h5CCrjCTtX-OlgtahP24Rww57_DGRO')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface">Fatou Diop</span>
+<span class="bg-surface-container px-space-xs py-0.5 rounded text-label-sm text-primary">🇸🇳 Dakar</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">Il y a 3 heures</span>
+</div>
+</div>
+<button aria-label="Plus d'options" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<p class="text-body-lg text-on-surface">
+              Journée artistique aux Almadies ! Rien de tel qu'une bonne brise marine pour inspirer de nouveaux projets créatifs. 🎨🌊 #Dakar #Art #Skel
+            </p>
+</div>
+<div class="w-full h-80 bg-cover bg-center rounded-lg" data-alt="Scenic ocean view at Les Almadies in Dakar with waves crashing on rocks under a bright blue sky." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAjh2KVaJ5mfzphPlQaEJYSs_l5NL1jyIensJiFWC3PwponxxSbL4-jqgYXcba3mmiPlPJhBNH-6XupTIbzmAE93i2cOaIfv-KxBq3lHPG2MB_afoGR3uRN2eNi8nTDa1InqtoT18q4fgyWJrbSygdJ7KZfYZyycp01EdJBypjOimWvfcP0PfmLEJNkRql3tjNPgJOB3EBYAubcphXZ6MOx5Vd29FJktxrfUi3su10s')"></div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-md">
+<button aria-label="J'aime" class="flex items-center gap-space-xs text-on-surface-variant hover:text-tertiary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-tertiary">favorite</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">308</span>
+</button>
+<button aria-label="Commentaires" class="flex items-center gap-space-xs text-on-surface-variant hover:text-secondary transition-colors group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-secondary">chat_bubble</span>
+</div>
+<span class="text-label-lg font-semibold text-on-surface">62</span>
+</button>
+</div>
+<button aria-label="Partager" class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Column -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Premium Trial Status Card -->
+<div class="w-full bg-gradient-to-br from-secondary-container/40 to-tertiary-container/30 rounded-lg p-space-md shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">workspace_premium</span>
+<span class="font-headline-sm text-on-surface">LOVEORA VIP</span>
+</div>
+<span class="bg-secondary text-on-secondary px-space-xs py-0.5 rounded-full text-label-sm font-bold">3,50 € / 31j</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+          Il vous reste <span class="text-tertiary font-bold">5 jours</span> d'essai gratuit. Profitez des likes illimités et du mode furtif !
+        </p>
+<button class="w-full py-space-sm bg-gradient-to-r from-secondary to-tertiary text-on-secondary rounded-lg font-headline-sm text-label-lg shadow-md hover:opacity-95 transition-opacity">
+          Activer l'abonnement VIP
+        </button>
+</div>
+<!-- Suggested Profiles (Potential Matches) -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-on-surface">Matchs potentiels</span>
+<a class="text-label-md text-secondary hover:underline" href="#">Voir tout</a>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Profile Suggestion 1 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Portrait of a young Montreal woman in chic winter clothing, snowy background, friendly smile." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAsSuMuzh-WOSXsLWpKHrT0AjpjzQgn9qiFNiBN4ZLHPzHsaJ3fB2SBJfVZaKXzQXxzLO5Dpi-US-YFmWKI0jyLYl6LgyaxB-ca4KrtFJrKDr6GOdS1ZGbGYGUhSKGF02t8p1cpD62RvBBenlVdT2wVm-n8vRTXgSyZVWRQXR9IzoxjqMdG9r_vMnPNnBF7FaPf02c2vjU3MAGsmNSYCIB_CP18QZYG65h38G0waoWE')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Élodie, 26</span>
+<span class="bg-surface-container px-1 py-0.5 rounded text-[10px] text-primary">🇨🇦 Montréal</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">98% de compatibilité</span>
+</div>
+</div>
+<button aria-label="Aimer le profil" class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<!-- Profile Suggestion 2 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Portrait of a handsome man in Paris near the Louvre, stylish tailored jacket." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfuMYlYxjXqU9AQD-3Qq4SiImKTAAedeyDUkU7fW8TnGPEynpoUDAUEX50naMzIflbgEeAf6JRp9ucnaVjtbxaZZn8ek8fJ-lOhyTA34omwIO4tsxckN3zWUS4y_nQIR5lGRROmn4DALSUYB9eWleS3ftuR22trN3xrjYB1V8IWiyXmcGuuVtBt2ndsk77CcE3f3wg7eiJE7mNvDB2pebCJYTS7SmC2bIf9ibiuqr7')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Thomas, 29</span>
+<span class="bg-surface-container px-1 py-0.5 rounded text-[10px] text-primary">🇫🇷 Paris</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">95% de compatibilité</span>
+</div>
+</div>
+<button aria-label="Aimer le profil" class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<!-- Profile Suggestion 3 -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-cover bg-center" data-alt="Portrait of a radiant woman in Dakar, beautiful tropical lighting and elegant jewelry." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUAjpcOoUiXskOcI89U56vJ2ujmOF6JXZpAf_h-vNu8wIiRGKDpoV-9biaecMCbHVUefhkfdWFTiPDkoflDpyWB6p9udXZrc1_gBCH_0KEcUxXpmmF-fhm4VtdkEktJb6nU9FAz8khPGvVMR8w2sjA9Era1ZTsSMPjkpyoKPm7ULzAiTQxcdDKk4zyKuRdahr8MbIhwwzKJmi9LOdo30_K9Jv9HomC2IuhU7o1-67X')"></div>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-on-surface text-sm">Mariama, 25</span>
+<span class="bg-surface-container px-1 py-0.5 rounded text-[10px] text-primary">🇸🇳 Dakar</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">92% de compatibilité</span>
+</div>
+</div>
+<button aria-label="Aimer le profil" class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Trending Hashtags Card -->
+<div class="w-full bg-surface-container-low rounded-lg p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-on-surface">Tendances Hashtags</span>
+<span class="material-symbols-outlined text-tertiary text-sm">trending_up</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors" href="#">
+<div class="flex flex-col">
+<span class="text-label-lg text-on-surface font-semibold">#ParisLove</span>
+<span class="text-body-sm text-on-surface-variant">14.2k publications</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors" href="#">
+<div class="flex flex-col">
+<span class="text-label-lg text-on-surface font-semibold">#AbidjanByNight</span>
+<span class="text-body-sm text-on-surface-variant">9.8k publications</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors" href="#">
+<div class="flex flex-col">
+<span class="text-label-lg text-on-surface font-semibold">#DakarVibes</span>
+<span class="text-body-sm text-on-surface-variant">7.5k publications</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container transition-colors" href="#">
+<div class="flex flex-col">
+<span class="text-label-lg text-on-surface font-semibold">#MontrealMeetup</span>
+<span class="text-body-sm text-on-surface-variant">5.1k publications</span>
+</div>
+<span class="material-symbols-outlined text-outline text-sm">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-low z-50 flex items-center justify-around px-space-sm" data-active-classes="text-secondary">
+<a aria-current="page" class="flex flex-col items-center text-secondary" data-path="feed" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+<span class="text-label-sm">Fil</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="discover" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-label-sm">Découvrir</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="messaging" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-label-sm">Messages</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant hover:text-on-surface" data-path="profile" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-sm">Profil</span>
+</a>
+</nav>
+</body></html>

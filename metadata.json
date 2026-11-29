@@ -1,0 +1,6 @@
+{
+  "name": "LOVEORA",
+  "description": "Réseau social et de rencontres international reliant Paris, Douala, Abidjan, Dakar et Montréal.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
